@@ -25,3 +25,22 @@ to environmental information across Kerala.
 ## Project Status
 Early prototype. Verified environmental datasets
 have not yet been integrated.
+
+## Dashboard Preview
+
+![Kerala Environmental Monitor](assets/dashboard-preview.png)
+
+## Project Motivation
+
+Kerala experiences significant seasonal
+rainfall variation. This project explores
+how publicly available rainfall data can
+be transformed into accessible visual
+information for analysis.
+
+## Current Limitations
+
+- Uses a downloaded dataset, not live data.
+- Rainfall analysis is currently exploratory.
+- District-level measurements require
+  further methodological validation.
