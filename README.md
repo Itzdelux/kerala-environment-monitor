@@ -28,7 +28,7 @@ have not yet been integrated.
 
 ## Dashboard Preview
 
-![Kerala Environmental Monitor](assets/EnvironmentalOverview.png)
+![Kerala Environmental Monitor](assets/EnvironmentOverview.png)
 
 ## Project Motivation
 
