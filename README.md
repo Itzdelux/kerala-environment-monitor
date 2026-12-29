@@ -1,5 +1,9 @@
 # 🌿 KERALA ENVIRONMENTAL MONITOR
 
+[🌐 Live Dashboard](https://kerala-environment-monitor.streamlit.app)
+
+Explore the publicly deployed Kerala Environmental Monitor dashboard.
+
 ### Turning Environmental Data Into Accessible Insights
 
 <p align="center">
