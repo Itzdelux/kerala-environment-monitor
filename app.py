@@ -2,6 +2,7 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+import os
 
 # --------------------------------------------------
 # PAGE CONFIGURATION
@@ -128,10 +129,17 @@ div[data-testid="stVerticalBlock"] {
 # LOAD AND CLEAN DATA
 # --------------------------------------------------
 
-@st.cache_data
+
+@st.cache_data(show_spinner="Loading Kerala rainfall data...")
 def load_data():
 
-    df = pd.read_csv(DATA_PATH)
+    DATA_URL = "https://nwdp.nwic.gov.in/dataset/9380580f-9bf0-4708-9773-0cea3cbc595a/resource/8752174f-1d17-4aaf-8058-2eb396f50157/download/rainfall_districtwise_daily_imd.csv"
+
+    # Load local dataset if available; otherwise download it
+    if os.path.exists(DATA_PATH):
+        df = pd.read_csv(DATA_PATH)
+    else:
+        df = pd.read_csv(DATA_URL)
 
     # Clean column names and text fields
     df.columns = df.columns.str.strip()
@@ -187,8 +195,17 @@ def load_data():
     return df
 
 
-df = load_data()
-
+# Load data and handle download errors
+try:
+    df = load_data()
+except Exception as e:
+    st.error("Unable to load the rainfall dataset.")
+    st.info(
+        "Please check your internet connection or "
+        "the availability of the National Water Data Portal."
+    )
+    st.caption(f"Technical details: {e}")
+    st.stop()
 
 # --------------------------------------------------
 # DASHBOARD HEADER
