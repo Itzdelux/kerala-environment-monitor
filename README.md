@@ -77,15 +77,27 @@ The broader vision is to develop an accessible environmental information platfor
 
 ## 🖥️ DASHBOARD PREVIEW
 
+### 1. Environmental Overview
+
 <p align="center">
-  <img src="assets/EnvironmentOverview.png" width="100%" alt="Kerala Environmental Monitor dashboard overview" />
+  <img src="assets/EnvironmentOverview.png" width="100%" alt="Environmental dashboard overview" />
+</p>
+
+### 2. Rainfall Analysis
+
+<p align="center">
+  <img src="assets/RainfallAnalysis.png" width="100%" alt="Daily and monthly rainfall analysis" />
+</p>
+
+### 3. District Comparison
+
+<p align="center">
+  <img src="assets/DistrictComparison.png" width="100%" alt="District-wise rainfall comparison" />
 </p>
 
 <p align="center">
-  <i>Interactive environmental monitoring dashboard built using Streamlit and Plotly.</i>
+  <i>Interactive environmental data visualisations developed using Streamlit and Plotly.</i>
 </p>
-
----
 
 ## 🛠️ TECHNOLOGY STACK
 
