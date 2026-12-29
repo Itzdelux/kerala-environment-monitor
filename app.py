@@ -477,18 +477,43 @@ if selected_district == "All Kerala":
         title="Average Daily Rainfall by District"
     )
 
+    # District comparison chart styling
+
     bar_fig.update_layout(
         template="plotly_dark",
         paper_bgcolor="#0B1220",
         plot_bgcolor="#111C2E",
-        font=dict(family="Arial", color="#E5E7EB", size=12),
-        title_font=dict(color="#F8FAFC", size=18),
-        margin=dict(l=40, r=30, t=60, b=40)
+        font=dict(
+            family="Arial",
+            color="#E5E7EB",
+            size=12
+        ),
+        title_font=dict(
+            color="#F8FAFC",
+            size=18
+        ),
+        margin=dict(
+            l=40,
+            r=30,
+            t=60,
+            b=40
+        )
+    )
+
+    bar_fig.update_traces(
+        selector=dict(name="Daily Actual"),
+        marker_color="#34D399"
+    )
+
+    bar_fig.update_traces(
+        selector=dict(name="Daily Normal"),
+        marker_color="#60A5FA"
     )
 
     st.plotly_chart(
         bar_fig,
-        use_container_width=True
+        use_container_width=True,
+        theme="streamlit"
     )
 
 else:
@@ -552,13 +577,41 @@ if not anomaly_data.empty:
         line_color="gray"
     )
 
+    # Anomaly chart styling
+
     anomaly_fig.update_layout(
         template="plotly_dark",
         paper_bgcolor="#0B1220",
         plot_bgcolor="#111C2E",
-        font=dict(family="Arial", color="#E5E7EB", size=12),
-        title_font=dict(color="#F8FAFC", size=18),
-        margin=dict(l=40, r=30, t=60, b=40)
+        font=dict(
+            family="Arial",
+            color="#E5E7EB",
+            size=12
+        ),
+        title_font=dict(
+            color="#F8FAFC",
+            size=18
+        ),
+        margin=dict(
+            l=40,
+            r=30,
+            t=60,
+            b=40
+        )
+    )
+
+    anomaly_fig.update_traces(
+        marker=dict(
+            colorscale=[
+                [0, "#F87171"],
+                [0.5, "#94A3B8"],
+                [1, "#34D399"]
+            ],
+            color=anomaly_data["Departure (%)"],
+            colorbar=dict(
+                title="Departure (%)"
+            )
+        )
     )
 
     st.plotly_chart(
