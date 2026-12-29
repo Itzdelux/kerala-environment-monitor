@@ -17,6 +17,114 @@ DATA_PATH = "data/rainfall_districtwise_daily_imd.csv"
 
 
 # --------------------------------------------------
+# CUSTOM ENVIRONMENTAL INTELLIGENCE THEME
+# --------------------------------------------------
+
+st.markdown("""
+<style>
+
+/* Main application */
+.stApp {
+    background-color: #0B1220;
+    color: #E5E7EB;
+}
+
+/* Main content spacing */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1450px;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background-color: #111C2E;
+    border-right: 1px solid #243449;
+}
+
+/* Main headings */
+h1, h2, h3 {
+    color: #F8FAFC !important;
+    font-weight: 700 !important;
+}
+
+/* Paragraphs and captions */
+p, label {
+    color: #CBD5E1;
+}
+
+/* Metric cards */
+div[data-testid="stMetric"] {
+    background-color: #111C2E;
+    border: 1px solid #243449;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+/* Metric values */
+div[data-testid="stMetricValue"] {
+    color: #34D399 !important;
+    font-weight: 700;
+}
+
+div[data-testid="stMetricValue"] > div {
+    color: #34D399 !important;
+}
+
+/* Metric labels */
+div[data-testid="stMetricLabel"] {
+    color: #94A3B8;
+}
+
+/* Buttons */
+.stButton > button {
+    background-color: #10B981;
+    color: #07111F;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* Button hover */
+.stButton > button:hover {
+    background-color: #34D399;
+    color: #07111F;
+    border: none;
+}
+
+/* Dividers */
+hr {
+    border-color: #243449;
+}
+
+/* Dataframes */
+div[data-testid="stDataFrame"] {
+    border: 1px solid #243449;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Expanders */
+div[data-testid="stExpander"] {
+    background-color: #111C2E;
+    border: 1px solid #243449;
+    border-radius: 10px;
+}
+/* Make metric values emerald green */
+div[data-testid="stMetricValue"] > div {
+    color: #34D399 !important;
+}
+
+/* Improve section spacing */
+div[data-testid="stVerticalBlock"] {
+    gap: 1rem;
+}
+
+
+</style>
+""", unsafe_allow_html=True)
+
+# --------------------------------------------------
 # LOAD AND CLEAN DATA
 # --------------------------------------------------
 
@@ -86,24 +194,22 @@ df = load_data()
 # DASHBOARD HEADER
 # --------------------------------------------------
 
-st.title("🌱 Kerala Environmental Monitor")
+st.title("🌿 KERALA ENVIRONMENTAL MONITOR")
 
 st.markdown(
     """
-    An independent student project exploring
-    environmental data across Kerala through
-    interactive data analysis and visualisation.
+    **Environmental Data Intelligence Platform**
+
+    Exploring district-wise rainfall patterns across Kerala
+    using publicly available India Meteorological Department data.
     """
 )
 
 st.caption(
-    "Data source: India Meteorological Department (IMD) "
-    "| National Water Data Portal"
+    "DATA COVERAGE: 19 AUGUST 2026 — 18 DECEMBER 2026"
 )
 
 st.divider()
-
-
 # --------------------------------------------------
 # SIDEBAR FILTERS
 # --------------------------------------------------
@@ -227,13 +333,53 @@ fig = px.line(
 )
 
 fig.update_layout(
-    hovermode="x unified",
-    legend_title="Measurement"
+    template="plotly_dark",
+    paper_bgcolor="#0B1220",
+    plot_bgcolor="#111C2E",
+    font=dict(
+        family="Arial",
+        color="#E5E7EB",
+        size=12
+    ),
+    title_font=dict(
+        color="#F8FAFC",
+        size=18
+    ),
+    legend=dict(
+        bgcolor="rgba(0,0,0,0)"
+    ),
+    margin=dict(
+        l=40,
+        r=30,
+        t=60,
+        b=40
+    )
 )
+
+# Custom rainfall line colours
+
+fig.update_traces(
+    selector=dict(name="Daily Actual"),
+    line=dict(
+        color="#34D399",
+        width=3
+    )
+)
+
+fig.update_traces(
+    selector=dict(name="Daily Normal"),
+    line=dict(
+        color="#60A5FA",
+        width=2
+    )
+)
+
 
 st.plotly_chart(
     fig,
-    use_container_width=True
+    use_container_width=True,
+    theme="streamlit",
+    config={"displayModeBar": True}
 )
 
 
@@ -268,6 +414,35 @@ monthly_fig = px.bar(
     title="Monthly Average Daily Rainfall"
 )
 
+monthly_fig.update_layout(
+    template="plotly_dark",
+    paper_bgcolor="#0B1220",
+    plot_bgcolor="#111C2E",
+    font=dict(
+        family="Arial",
+        color="#E5E7EB",
+        size=12
+    ),
+    title_font=dict(
+        color="#F8FAFC",
+        size=18
+    ),
+    margin=dict(l=40, r=30, t=60, b=40)
+)
+
+# Custom monthly rainfall colours
+
+monthly_fig.update_traces(
+    selector=dict(name="Daily Actual"),
+    marker_color="#34D399"
+)
+
+monthly_fig.update_traces(
+    selector=dict(name="Daily Normal"),
+    marker_color="#60A5FA"
+)
+
+
 st.plotly_chart(
     monthly_fig,
     use_container_width=True
@@ -300,6 +475,15 @@ if selected_district == "All Kerala":
             "variable": "Measurement"
         },
         title="Average Daily Rainfall by District"
+    )
+
+    bar_fig.update_layout(
+        template="plotly_dark",
+        paper_bgcolor="#0B1220",
+        plot_bgcolor="#111C2E",
+        font=dict(family="Arial", color="#E5E7EB", size=12),
+        title_font=dict(color="#F8FAFC", size=18),
+        margin=dict(l=40, r=30, t=60, b=40)
     )
 
     st.plotly_chart(
@@ -368,9 +552,19 @@ if not anomaly_data.empty:
         line_color="gray"
     )
 
+    anomaly_fig.update_layout(
+        template="plotly_dark",
+        paper_bgcolor="#0B1220",
+        plot_bgcolor="#111C2E",
+        font=dict(family="Arial", color="#E5E7EB", size=12),
+        title_font=dict(color="#F8FAFC", size=18),
+        margin=dict(l=40, r=30, t=60, b=40)
+    )
+
     st.plotly_chart(
         anomaly_fig,
-        use_container_width=True
+        use_container_width=True,
+        theme="streamlit"
     )
 
     wettest = anomaly_data.iloc[-1]
